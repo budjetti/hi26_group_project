@@ -24,8 +24,8 @@ search_tool = SearchToolkit().search_duckduckgo
 agent = ChatAgent(model=model, tools=[search_tool])
 
 questions = (
-    "What is CAMEL-AI?",
-    "What is the official GitHub repository for CAMEL-AI?",
+    "What rhymes with orange?",
+    "What rhymes with camel?",
 )
 
 for question in questions:
