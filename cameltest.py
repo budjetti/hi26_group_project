@@ -1,6 +1,8 @@
 # When running, you might get the following warning: WARNING - Unknown model 'gemini-3.5-flash-lite': context window size not defined. Defaulting to 999_999_999.
 # Feel free to ignore it, it's still requesting the correct model.
 
+# to setup the api key, just copy your .env from exercises but rename HI_API_KEY to GEMINI_API_KEY
+
 import os
 
 from dotenv import load_dotenv
@@ -27,8 +29,8 @@ search_tool = SearchToolkit().search_duckduckgo
 agent = ChatAgent(model=model, tools=[search_tool])
 
 questions = (
-    "What rhymes with orange?",
-    "What rhymes with camel?",
+    "How many days are there in a year?",
+    "What are the first 10 digits of pi?",
 )
 
 for question in questions:
