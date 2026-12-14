@@ -1,3 +1,6 @@
+# When running, you might get the following warning: WARNING - Unknown model 'gemini-3.5-flash-lite': context window size not defined. Defaulting to 999_999_999.
+# Feel free to ignore it, it's still requesting the correct model.
+
 import os
 
 from dotenv import load_dotenv
