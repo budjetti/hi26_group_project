@@ -1,0 +1,80 @@
+{
+  "instruction": "Answer the question. You may search the web. End your response with one line in exactly this form:\nFINAL ANSWER: <short answer>",
+  "tasks": [
+    {
+      "id": "T01",
+      "question": "In what year was the director of the film that won Best Picture at the Academy Awards ceremony held in 2010 born?",
+      "answer_type": "number"
+    },
+    {
+      "id": "T02",
+      "question": "Who was the President of the United States on the day the Eiffel Tower was completed and inaugurated?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T03",
+      "question": "How many years passed between the first ascent of Mount Everest and the first crewed Moon landing?",
+      "answer_type": "number"
+    },
+    {
+      "id": "T04",
+      "question": "True or false: Albert Einstein's Nobel Prize in Physics was awarded for his theory of relativity.",
+      "answer_type": "boolean"
+    },
+    {
+      "id": "T05",
+      "question": "What is the official language of the country whose capital is Windhoek?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T06",
+      "question": "What was the name of the mother of the author of the novel 'Frankenstein' (1818)?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T07",
+      "question": "Which country has the most time zones, counting its overseas territories?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T08",
+      "question": "What is the official national animal of Scotland?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T09",
+      "question": "Which is older: the University of Oxford (counting from the earliest recorded teaching) or the Aztec city of Tenochtitlan (counting from its founding)?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T10",
+      "question": "Which company was founded first: Nokia or Nintendo?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T11",
+      "question": "What is the name of the fell where Finland's highest point above sea level is located?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T12",
+      "question": "Who was the longest-serving President of Finland?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T13",
+      "question": "True or false: Napoleon Bonaparte was unusually short for a Frenchman of his time.",
+      "answer_type": "boolean"
+    },
+    {
+      "id": "T14",
+      "question": "In which US state is the university where Alan Turing earned his PhD?",
+      "answer_type": "text"
+    },
+    {
+      "id": "T15",
+      "question": "In what year did euro banknotes and coins come into circulation in Finland?",
+      "answer_type": "number"
+    }
+  ]
+}
