@@ -1,0 +1,55 @@
+{
+  "instruction": "Answer the question. You may search the web. End your response with one line in exactly this form:\nFINAL ANSWER: <short answer>",
+  "tasks": [
+    {
+      "id": "H01",
+      "question": "How many days elapsed between the launch of Sputnik 1 (October 4, 1957) and the Apollo 11 Moon landing (July 20, 1969)?",
+      "answer_type": "number"
+    },
+    {
+      "id": "H02",
+      "question": "What is the capital city of the country where the author of 'One Hundred Years of Solitude' died?",
+      "answer_type": "text"
+    },
+    {
+      "id": "H03",
+      "question": "Using their ages at death in full years, how many years longer did the composer of 'Finlandia' live than the composer of 'The Four Seasons'?",
+      "answer_type": "number"
+    },
+    {
+      "id": "H04",
+      "question": "How many years passed between the birth year of the architect who designed Finlandia Hall in Helsinki and the year Finlandia Hall officially opened?",
+      "answer_type": "number"
+    },
+    {
+      "id": "H05",
+      "question": "What is the largest city by population in the US state that ties Tennessee for bordering the most other US states?",
+      "answer_type": "text"
+    },
+    {
+      "id": "H06",
+      "question": "What is the atomic number of the chemical element named after the country where Marie Curie was born?",
+      "answer_type": "number"
+    },
+    {
+      "id": "H07",
+      "question": "What is the sum of the year the first modern Summer Olympic Games were held and the year Helsinki hosted the Summer Olympics?",
+      "answer_type": "number"
+    },
+    {
+      "id": "H08",
+      "question": "In which city was the research institute located where Guido van Rossum created the Python programming language?",
+      "answer_type": "text"
+    },
+    {
+      "id": "H09",
+      "question": "In what year was the director of the film that won Best Picture at the 97th Academy Awards (2025) born?",
+      "answer_type": "number"
+    },
+    {
+      "id": "H10",
+      "question": "What is the capital city of the country that won the Eurovision Song Contest 2025?",
+      "answer_type": "text"
+    }
+  ]
+}

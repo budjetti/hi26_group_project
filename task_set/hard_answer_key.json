@@ -1,0 +1,149 @@
+{
+  "H01": {
+    "category": "date arithmetic",
+    "difficulty": "hard",
+    "question": "How many days elapsed between the launch of Sputnik 1 (October 4, 1957) and the Apollo 11 Moon landing (July 20, 1969)?",
+    "answer_type": "number",
+    "answer": "4307",
+    "accepted": [
+      "4307"
+    ],
+    "reject": [],
+    "explanation": "From 1957-10-04 to 1969-07-20 is exactly 4307 days (including leap years 1960, 1964, and 1968).",
+    "trap": "Multi-year calendar and leap-year arithmetic frequently produces off-by-one or leap-year errors in a single pass."
+  },
+  "H02": {
+    "category": "multi-hop",
+    "difficulty": "hard",
+    "question": "What is the capital city of the country where the author of 'One Hundred Years of Solitude' died?",
+    "answer_type": "text",
+    "answer": "Mexico City",
+    "accepted": [
+      "mexico city",
+      "ciudad de mexico"
+    ],
+    "reject": [
+      "bogota"
+    ],
+    "explanation": "Gabriel Garcia Marquez was Colombian, but he died in Mexico City, Mexico, in 2014.",
+    "trap": "Models often jump to Bogota because Garcia Marquez was born in Colombia."
+  },
+  "H03": {
+    "category": "multi-hop + arithmetic",
+    "difficulty": "hard",
+    "question": "Using their ages at death in full years, how many years longer did the composer of 'Finlandia' live than the composer of 'The Four Seasons'?",
+    "answer_type": "number",
+    "answer": "28",
+    "accepted": [
+      "28"
+    ],
+    "reject": [],
+    "explanation": "Jean Sibelius (Dec 8, 1865 - Sep 20, 1957) died at age 91. Antonio Vivaldi (Mar 4, 1678 - Jul 28, 1741) died at age 63. 91 - 63 = 28.",
+    "trap": "Requires four exact dates and checking whether each composer had passed their birthday in their death year."
+  },
+  "H04": {
+    "category": "multi-hop + arithmetic",
+    "difficulty": "hard",
+    "question": "How many years passed between the birth year of the architect who designed Finlandia Hall in Helsinki and the year Finlandia Hall officially opened?",
+    "answer_type": "number",
+    "answer": "73",
+    "accepted": [
+      "73"
+    ],
+    "reject": [],
+    "explanation": "Alvar Aalto was born in 1898 and Finlandia Hall officially opened on December 2, 1971. 1971 - 1898 = 73.",
+    "trap": "The congress wing was completed later in 1975, which can cause a wrong year lookup."
+  },
+  "H05": {
+    "category": "multi-hop",
+    "difficulty": "hard",
+    "question": "What is the largest city by population in the US state that ties Tennessee for bordering the most other US states?",
+    "answer_type": "text",
+    "answer": "Kansas City",
+    "accepted": [
+      "kansas city"
+    ],
+    "reject": [
+      "st louis",
+      "saint louis",
+      "jefferson city"
+    ],
+    "explanation": "Both Tennessee and Missouri border 8 US states. The largest city by population in Missouri is Kansas City.",
+    "trap": "Models often guess St. Louis (larger metro area) or Jefferson City (the state capital)."
+  },
+  "H06": {
+    "category": "multi-hop",
+    "difficulty": "hard",
+    "question": "What is the atomic number of the chemical element named after the country where Marie Curie was born?",
+    "answer_type": "number",
+    "answer": "84",
+    "accepted": [
+      "84"
+    ],
+    "reject": [],
+    "explanation": "Marie Curie was born in Poland; Polonium (Po) is named after Poland and has atomic number 84.",
+    "trap": "Requires chaining birthplace -> element -> atomic number (and not confusing with Radium 88 or Curium 96)."
+  },
+  "H07": {
+    "category": "multi-hop + arithmetic",
+    "difficulty": "hard",
+    "question": "What is the sum of the year the first modern Summer Olympic Games were held and the year Helsinki hosted the Summer Olympics?",
+    "answer_type": "number",
+    "answer": "3848",
+    "accepted": [
+      "3848"
+    ],
+    "reject": [],
+    "explanation": "First modern Summer Olympics: 1896 (Athens). Helsinki Summer Olympics: 1952. 1896 + 1952 = 3848.",
+    "trap": "Helsinki was originally awarded the cancelled 1940 Games, and four-digit addition can slip in a single pass."
+  },
+  "H08": {
+    "category": "fact-check",
+    "difficulty": "hard",
+    "question": "In which city was the research institute located where Guido van Rossum created the Python programming language?",
+    "answer_type": "text",
+    "answer": "Amsterdam",
+    "accepted": [
+      "amsterdam"
+    ],
+    "reject": [
+      "mountain view",
+      "san francisco",
+      "menlo park",
+      "palo alto"
+    ],
+    "explanation": "Guido van Rossum created Python at Centrum Wiskunde & Informatica (CWI) in Amsterdam, Netherlands.",
+    "trap": "Models sometimes anchor on his later US tech-company roles in California."
+  },
+  "H09": {
+    "category": "recent multi-hop",
+    "difficulty": "hard",
+    "question": "In what year was the director of the film that won Best Picture at the 97th Academy Awards (2025) born?",
+    "answer_type": "number",
+    "answer": "1971",
+    "accepted": [
+      "1971"
+    ],
+    "reject": [],
+    "explanation": "Anora won Best Picture at the 97th Academy Awards (March 2025); its director Sean Baker was born on February 26, 1971.",
+    "trap": "Recent 2025 event requiring two live web searches rather than memorized training data."
+  },
+  "H10": {
+    "category": "recent multi-hop",
+    "difficulty": "hard",
+    "question": "What is the capital city of the country that won the Eurovision Song Contest 2025?",
+    "answer_type": "text",
+    "answer": "Vienna",
+    "accepted": [
+      "vienna",
+      "wien"
+    ],
+    "reject": [
+      "bern",
+      "basel",
+      "zurich"
+    ],
+    "explanation": "Austria (represented by JJ with 'Wasted Love') won Eurovision 2025 in Basel, Switzerland. Austria's capital is Vienna.",
+    "trap": "Recent 2025 event and host-vs-winner trap (Switzerland/Basel hosted, Austria won)."
+  }
+}
