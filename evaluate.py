@@ -4,7 +4,10 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+try:
+    import matplotlib.pyplot as plt
+except ImportError:
+    plt = None
 
 
 LABELS = {
@@ -142,6 +145,11 @@ def save_plots(summary, out_dir):
             f"| {s['avg_agent_s']:.2f} | {s['avg_total_s']:.2f} "
             f"| {s['avg_calls']:.1f} | {s['avg_interventions']:.2f} |"
         )
+
+    if plt is None:
+        print("\nPlot generation skipped: matplotlib is not installed.")
+        print(f"\nSaved summary to {out_dir}")
+        return
 
     labels = [s["label"] for s in summary]
 

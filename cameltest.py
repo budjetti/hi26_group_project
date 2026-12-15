@@ -3,6 +3,26 @@
 
 # to setup the api key, just copy your .env from exercises but rename HI_API_KEY to GEMINI_API_KEY
 
+# available gemini models, according to this code snippet
+# 
+# from camel.types import ModelType
+# for m in ModelType:
+#     if m.is_gemini:
+#         print(m.name, "=", m.value)
+# 
+# GEMINI_2_5_PRO = gemini-2.5-pro
+# GEMINI_2_5_FLASH = gemini-2.5-flash
+# GEMINI_2_0_FLASH = gemini-2.0-flash
+# GEMINI_3_1_PRO = gemini-3.1-pro-preview
+# GEMINI_3_1_FLASH_LITE = gemini-3.1-flash-lite-preview
+# GEMINI_3_PRO = gemini-3-pro-preview
+# GEMINI_3_FLASH = gemini-3-flash-preview
+# GEMINI_2_0_FLASH_EXP = gemini-2.0-flash-exp
+# GEMINI_2_0_FLASH_THINKING = gemini-2.0-flash-thinking-exp
+# GEMINI_2_0_PRO_EXP = gemini-2.0-pro-exp-02-05
+# GEMINI_2_0_FLASH_LITE = gemini-2.0-flash-lite
+# GEMINI_2_0_FLASH_LITE_PREVIEW = gemini-2.0-flash-lite-preview-02-05
+
 import os
 
 from dotenv import load_dotenv
