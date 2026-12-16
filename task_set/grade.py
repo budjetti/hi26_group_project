@@ -23,6 +23,9 @@ KEY = json.loads((TASK_DIR / "answer_key.json").read_text(encoding="utf-8"))
 KEY.update(
     json.loads((TASK_DIR / "hard_answer_key.json").read_text(encoding="utf-8"))
 )
+KEY.update(
+    json.loads((TASK_DIR / "extra_hard_answer_key.json").read_text(encoding="utf-8"))
+)
 
 
 def normalize(text):

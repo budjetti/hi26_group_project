@@ -85,15 +85,16 @@ def load_tasks(path):
             for task in raw_tasks
         ]
         if path is None:
-            hard_path = ROOT / "task_set" / "hard_tasks.json"
-            hard_data = json.loads(hard_path.read_text(encoding="utf-8"))
-            tasks.extend(
-                {
-                    "task_id": str(task.get("id") or task.get("task_id")),
-                    "question": task["question"],
-                }
-                for task in hard_data["tasks"]
-            )
+            for set_filename in ("hard_tasks.json", "extra_hard_tasks.json"):
+                set_path = ROOT / "task_set" / set_filename
+                set_data = json.loads(set_path.read_text(encoding="utf-8"))
+                tasks.extend(
+                    {
+                        "task_id": str(task.get("id") or task.get("task_id")),
+                        "question": task["question"],
+                    }
+                    for task in set_data["tasks"]
+                )
         return instruction, tasks
 
     with task_path.open("r", encoding="utf-8", newline="") as file:
@@ -256,6 +257,18 @@ def main():
     )
     parser.add_argument("--tasks-file", default=None, help="JSON or CSV task file")
     parser.add_argument("--task-ids", nargs="+", default=None)
+    task_set_group = parser.add_mutually_exclusive_group()
+    task_set_group.add_argument(
+        "--easy-only", action="store_true", help="Run only the standard T01-T15 tasks"
+    )
+    task_set_group.add_argument(
+        "--hard-only", action="store_true", help="Run only the hard H01-H10 tasks"
+    )
+    task_set_group.add_argument(
+        "--extra-hard-only",
+        action="store_true",
+        help="Run only the extra-hard E01-E10 tasks",
+    )
     parser.add_argument(
         "--teams-file",
         default=None,
@@ -274,6 +287,12 @@ def main():
         raise RuntimeError("Set GEMINI_API_KEY in your environment or .env file.")
 
     instruction, tasks = load_tasks(args.tasks_file)
+    if args.easy_only:
+        tasks = [task for task in tasks if task["task_id"].startswith("T")]
+    elif args.hard_only:
+        tasks = [task for task in tasks if task["task_id"].startswith("H")]
+    elif args.extra_hard_only:
+        tasks = [task for task in tasks if task["task_id"].startswith("E")]
     if args.task_ids:
         selected_ids = set(args.task_ids)
         tasks = [task for task in tasks if task["task_id"] in selected_ids]

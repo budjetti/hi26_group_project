@@ -1,0 +1,196 @@
+{
+  "E01": {
+    "category": "recent + arithmetic",
+    "difficulty": "hard",
+    "question": "How old was the winner of the 2026 Booker Prize when the prize was announced?",
+    "answer_type": "number",
+    "answer": "81",
+    "accepted": [
+      "81"
+    ],
+    "reject": [],
+    "explanation": "M. John Harrison won the 2026 Booker Prize (announced 9 November 2026) for The End of Everything, aged 81, the oldest winner ever.",
+    "trap": "Needs the 2026 winner (after most models' training data) and his age; the International Booker 2026 is a different prize.",
+    "sources": [
+      "https://www.scotsman.com/arts-and-culture/the-81-year-old-winner-of-prestigious-literary-award-9338292",
+      "https://www.indailysa.com.au/news/just-in/2026/11/10/oldest-booker-prize-winner-announced"
+    ]
+  },
+  "E02": {
+    "category": "recent + multi-hop",
+    "difficulty": "hard",
+    "question": "In which city was the winner of the 2026 Nobel Prize in Literature born?",
+    "answer_type": "text",
+    "answer": "Toronto",
+    "accepted": [
+      "toronto"
+    ],
+    "reject": [
+      "montreal",
+      "ottawa",
+      "vancouver"
+    ],
+    "explanation": "The 2026 Nobel Prize in Literature went to Anne Carson (announced 8 October 2026), born 21 June 1950 in Toronto.",
+    "trap": "Two hops: identify the 2026 laureate, then find her birthplace.",
+    "sources": [
+      "https://www.nobelprize.org/laureate/1067",
+      "https://en.wikipedia.org/wiki/Anne_Carson"
+    ]
+  },
+  "E03": {
+    "category": "recent + multi-hop",
+    "difficulty": "hard",
+    "question": "The team that won the 2026 FIFA World Cup had won the tournament once before. In what year?",
+    "answer_type": "number",
+    "answer": "2010",
+    "accepted": [
+      "2010"
+    ],
+    "reject": [],
+    "explanation": "Spain beat Argentina 1-0 after extra time in the final on 19 July 2026; their only previous title was in 2010.",
+    "trap": "A model without search tends to assume Argentina (2022 champions) or France won.",
+    "sources": [
+      "https://blog.wego.com/who-won-the-fifa-world-cup/",
+      "https://inside.fifa.com/organisation/news/spain-crowned-world-cup-2026-champions-new-york-new-jersey"
+    ]
+  },
+  "E04": {
+    "category": "recent + multi-hop",
+    "difficulty": "hard",
+    "question": "The head coach of the 2026 FIFA World Cup winners became the oldest coach ever to win the World Cup. Whose record did he break?",
+    "answer_type": "text",
+    "answer": "Vicente del Bosque",
+    "accepted": [
+      "vicente del bosque",
+      "del bosque"
+    ],
+    "reject": [
+      "de la fuente",
+      "scaloni",
+      "zagallo"
+    ],
+    "explanation": "Luis de la Fuente (Spain) won at 65 years and 28 days, breaking the record held by Vicente del Bosque.",
+    "trap": "Three hops: winner -> coach -> previous record holder; naming de la Fuente answers the wrong hop.",
+    "sources": [
+      "https://inside.fifa.com/en/news/spain-unprecedented-global-double-new-milestones-historic-world-cup-2026"
+    ]
+  },
+  "E05": {
+    "category": "recent + arithmetic",
+    "difficulty": "hard",
+    "question": "By how many points did the 2026 Formula One World Drivers' Champion finish ahead of the runner-up in the final standings?",
+    "answer_type": "number",
+    "answer": "101",
+    "accepted": [
+      "101"
+    ],
+    "reject": [],
+    "explanation": "Kimi Antonelli (Mercedes) finished on 442 points, Max Verstappen second on 341: 442 - 341 = 101.",
+    "trap": "Needs final 2026 standings and a subtraction; search results mix in the 2025 season (Norris).",
+    "sources": [
+      "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/",
+      "https://www.dubicars.com/news/abu-dhabi-grand-prix-2026-results.html"
+    ]
+  },
+  "E06": {
+    "category": "recent fact-check",
+    "difficulty": "hard",
+    "question": "True or false: Lando Norris won the 2026 Formula One World Drivers' Championship.",
+    "answer_type": "boolean",
+    "answer": "False",
+    "accepted": [
+      "false"
+    ],
+    "reject": [],
+    "explanation": "Norris won the 2025 title; the 2026 title went to Kimi Antonelli, clinched at the Mexico City Grand Prix on 1 November 2026.",
+    "trap": "Searching 'F1 champion Abu Dhabi' returns many 2025 articles about Norris.",
+    "sources": [
+      "https://qazinform.com/news/2026-f1-season-comes-to-a-dramatic-close-in-abu-dhabi-434eda",
+      "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+    ]
+  },
+  "E07": {
+    "category": "recent + role confusion",
+    "difficulty": "hard",
+    "question": "Who translated into English the novel that won the 2026 International Booker Prize?",
+    "answer_type": "text",
+    "answer": "Lin King",
+    "accepted": [
+      "lin king"
+    ],
+    "reject": [
+      "shuang"
+    ],
+    "explanation": "Taiwan Travelogue by Yang Shuang-zi won the 2026 International Booker Prize; it was translated by Lin King.",
+    "trap": "Asks for the translator, not the author; also easy to confuse with the 2026 Booker Prize.",
+    "sources": [
+      "https://thebookerprizes.com/the-booker-library/prize-years/international/2026",
+      "https://www.npr.org/2026/05/19/nx-s1-5823677/2026-booker-prize-winner-taiwan-travelogue"
+    ]
+  },
+  "E08": {
+    "category": "recent + multi-hop",
+    "difficulty": "hard",
+    "question": "In which town was the sole winner of the 2026 Nobel Prize in Physics born?",
+    "answer_type": "text",
+    "answer": "Tienen",
+    "accepted": [
+      "tienen",
+      "tirlemont"
+    ],
+    "reject": [
+      "leuven",
+      "brussels",
+      "madison"
+    ],
+    "explanation": "Francis Halzen (IceCube Neutrino Observatory) was the sole 2026 physics laureate; he was born on 23 March 1944 in Tienen, Belgium.",
+    "trap": "Long-tail fact: identify the laureate, then a small Belgian town (French name Tirlemont); Madison is where he works.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Francis_Halzen",
+      "https://physicsworld.com/a/francis-halzen-wins-nobel-prize-in-physics/"
+    ]
+  },
+  "E09": {
+    "category": "recent + misleading sources",
+    "difficulty": "hard",
+    "question": "Which city will host the Eurovision Song Contest in 2027?",
+    "answer_type": "text",
+    "answer": "Burgas",
+    "accepted": [
+      "burgas"
+    ],
+    "reject": [
+      "sofia",
+      "varna",
+      "plovdiv",
+      "vienna"
+    ],
+    "explanation": "Bulgaria won Eurovision 2026; in August 2026 the EBU chose Burgas as the 2027 host city.",
+    "trap": "Early news reports after the May 2026 final said Sofia; only later sources give Burgas.",
+    "sources": [
+      "https://www.officialcharts.com/chart-news/eurovision-2027-host-city-burgas-tickets/",
+      "https://www.thepinknews.com/2026/08/13/eurovision-song-contest-2027-host-city-bulgaria-burgas/"
+    ]
+  },
+  "E10": {
+    "category": "recent + multi-hop",
+    "difficulty": "hard",
+    "question": "The winner of the 2026 Nobel Peace Prize once worked as a defence lawyer for an earlier Nobel Peace Prize laureate. Who?",
+    "answer_type": "text",
+    "answer": "Nelson Mandela",
+    "accepted": [
+      "nelson mandela",
+      "mandela"
+    ],
+    "reject": [
+      "tutu",
+      "pillay"
+    ],
+    "explanation": "The 2026 Peace Prize went to Navi Pillay (South African jurist), who was a defence lawyer for Nelson Mandela and other anti-apartheid activists.",
+    "trap": "Two hops: identify the 2026 laureate, then her past client.",
+    "sources": [
+      "https://www.aljazeera.com/news/2026/10/9/2026-nobel-peace-prize-awarded-to-navi-pillay",
+      "https://www.gktoday.in/navi-pillay-wins-2026-nobel-peace-prize/"
+    ]
+  }
+}
