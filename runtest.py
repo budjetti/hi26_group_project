@@ -32,14 +32,29 @@ DEFAULT_INSTRUCTION = (
 )
 DEFAULT_TEAMS = [
     {
-        "name": "single_agent",
+        "name": "gemini_3_1_flash_lite_single",
+        "agents": [{"role": "Searcher", "model": "gemini-3.1-flash-lite-preview"}],
+    },
+    {
+        "name": "gemini_3_5_flash_lite_single",
         "agents": [{"role": "Searcher", "model": "gemini-3.5-flash-lite"}],
     },
     {
-        "name": "multi_agent_auto",
+        "name": "gemini_3_1_pro_single",
+        "agents": [{"role": "Searcher", "model": "gemini-3.1-pro-preview"}],
+    },
+    {
+        "name": "flash_diverse_verifier",
         "agents": [
-            {"role": "Searcher", "model": "gemini-3.1-flash-lite-preview"},
-            {"role": "Verifier", "model": "gemini-3.1-flash-lite-preview"},
+            {"role": "Searcher", "model": "gemini-3.5-flash-lite"},
+            {"role": "Independent Verifier", "model": "gemini-3.1-flash-lite-preview"},
+        ],
+    },
+    {
+        "name": "flash_then_pro",
+        "agents": [
+            {"role": "Searcher", "model": "gemini-3.5-flash-lite"},
+            {"role": "Skeptical Fact-Checker", "model": "gemini-3.1-pro-preview"},
         ],
     },
 ]
