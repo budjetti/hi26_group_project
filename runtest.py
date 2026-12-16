@@ -84,6 +84,16 @@ def load_tasks(path):
             }
             for task in raw_tasks
         ]
+        if path is None:
+            hard_path = ROOT / "task_set" / "hard_tasks.json"
+            hard_data = json.loads(hard_path.read_text(encoding="utf-8"))
+            tasks.extend(
+                {
+                    "task_id": str(task.get("id") or task.get("task_id")),
+                    "question": task["question"],
+                }
+                for task in hard_data["tasks"]
+            )
         return instruction, tasks
 
     with task_path.open("r", encoding="utf-8", newline="") as file:
@@ -136,6 +146,14 @@ def usage_values(response):
     return prompt_tokens, completion_tokens, total_tokens
 
 
+def response_content(response):
+    msgs = getattr(response, "msgs", None) or []
+    if not msgs:
+        return ""
+    content = getattr(msgs[0], "content", "")
+    return content.strip() if content else ""
+
+
 def build_agents(team, search_tool, models):
     agents = []
     for config in team["agents"]:
@@ -160,6 +178,7 @@ def run_task(task, instruction, team, agents):
         entry["agent"].reset()
 
     question = task["question"]
+    task_id = task["task_id"]
     previous_response = ""
     prompt_tokens = completion_tokens = total_tokens = llm_calls = 0
     t0 = time.perf_counter()
@@ -185,16 +204,24 @@ def run_task(task, instruction, team, agents):
                 f"Previous agent's response:\n{previous_response}"
             )
 
-        response = entry["agent"].step(prompt)
-        previous_response = response.msgs[0].content
-        used_prompt, used_completion, used_total = usage_values(response)
-        prompt_tokens += used_prompt
-        completion_tokens += used_completion
-        total_tokens += used_total
-        llm_calls += 1
+        previous_response = ""
+        for attempt in range(3):
+            response = entry["agent"].step(prompt)
+            llm_calls += 1
+            used_prompt, used_completion, used_total = usage_values(response)
+            prompt_tokens += used_prompt
+            completion_tokens += used_completion
+            total_tokens += used_total
+
+            previous_response = response_content(response)
+            if previous_response:
+                break
+            print(
+                f"Warning: {team['name']} / {task_id} / {role} returned "
+                f"an empty response (attempt {attempt + 1}/3)"
+            )
 
     elapsed = time.perf_counter() - t0
-    task_id = task["task_id"]
     if task_id in KEY:
         grade_result = grade(task_id, previous_response)
     else:

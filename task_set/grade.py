@@ -18,7 +18,11 @@ import sys
 import unicodedata
 from pathlib import Path
 
-KEY = json.loads((Path(__file__).parent / "answer_key.json").read_text(encoding="utf-8"))
+TASK_DIR = Path(__file__).parent
+KEY = json.loads((TASK_DIR / "answer_key.json").read_text(encoding="utf-8"))
+KEY.update(
+    json.loads((TASK_DIR / "hard_answer_key.json").read_text(encoding="utf-8"))
+)
 
 
 def normalize(text):

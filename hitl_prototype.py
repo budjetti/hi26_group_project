@@ -109,6 +109,13 @@ def load_tasks(path_str):
             {"task_id": str(t.get("id") or t.get("task_id")), "question": t["question"]}
             for t in raw
         ]
+        if path_str is None:
+            hard_path = Path(__file__).parent / "task_set" / "hard_tasks.json"
+            hard_data = json.loads(hard_path.read_text(encoding="utf-8"))
+            tasks.extend(
+                {"task_id": str(t.get("id") or t.get("task_id")), "question": t["question"]}
+                for t in hard_data["tasks"]
+            )
         return instruction, tasks
 
     with path.open("r", encoding="utf-8", newline="") as f:
