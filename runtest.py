@@ -6,6 +6,7 @@
 
 import argparse
 import csv
+from datetime import datetime
 import json
 import os
 import subprocess
@@ -39,10 +40,10 @@ DEFAULT_TEAMS = [
         "name": "gemini_3_5_flash_lite_single",
         "agents": [{"role": "Searcher", "model": "gemini-3.5-flash-lite"}],
     },
-    {
-        "name": "gemini_3_1_pro_single",
-        "agents": [{"role": "Searcher", "model": "gemini-3.1-pro-preview"}],
-    },
+    # {
+    #     "name": "gemini_3_1_pro_single",
+    #     "agents": [{"role": "Searcher", "model": "gemini-3.1-pro-preview"}],
+    # },
     {
         "name": "flash_diverse_verifier",
         "agents": [
@@ -50,13 +51,13 @@ DEFAULT_TEAMS = [
             {"role": "Independent Verifier", "model": "gemini-3.1-flash-lite-preview"},
         ],
     },
-    {
-        "name": "flash_then_pro",
-        "agents": [
-            {"role": "Searcher", "model": "gemini-3.5-flash-lite"},
-            {"role": "Skeptical Fact-Checker", "model": "gemini-3.1-pro-preview"},
-        ],
-    },
+    # {
+    #     "name": "flash_then_pro",
+    #     "agents": [
+    #         {"role": "Searcher", "model": "gemini-3.5-flash-lite"},
+    #         {"role": "Skeptical Fact-Checker", "model": "gemini-3.1-pro-preview"},
+    #     ],
+    # },
 ]
 CSV_COLUMNS = [
     "task_id",
@@ -168,6 +169,12 @@ def response_content(response):
         return ""
     content = getattr(msgs[0], "content", "")
     return content.strip() if content else ""
+
+
+def timestamped_output_path(path):
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    suffix = path.suffix or ".csv"
+    return path.with_name(f"{path.stem}_{timestamp}{suffix}")
 
 
 def build_agents(team, search_tool, models):
@@ -320,10 +327,11 @@ def main():
     output_path = Path(args.output)
     if not output_path.is_absolute():
         output_path = Path.cwd() / output_path
+    output_path = timestamped_output_path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     count = 0
-    with output_path.open("w", encoding="utf-8", newline="") as output_file:
+    with output_path.open("x", encoding="utf-8", newline="") as output_file:
         writer = csv.DictWriter(output_file, fieldnames=CSV_COLUMNS)
         writer.writeheader()
         for team in teams:
