@@ -1,0 +1,4 @@
+task_id,mode,question,response,turns,llm_calls,human_interventions,prompt_tokens,completion_tokens,total_tokens,agent_latency_s,total_latency_s,grade_status,grade_final,grade_reason
+E01,multi_agent_hitl,How old was the winner of the 2026 Booker Prize when the prize was announced?,FINAL ANSWER: 81,2,4,0,11124,632,11756,62.685,278.817,correct,81,
+E04,multi_agent_hitl,The head coach of the 2026 FIFA World Cup winners became the oldest coach ever to win the World Cup. Whose record did he break?,FINAL ANSWER: Vicente del Bosque,2,4,0,7815,381,8196,26.971,79.692,correct,Vicente del Bosque,
+E09,multi_agent_hitl,Which city will host the Eurovision Song Contest in 2027?,FINAL ANSWER: Burgas,2,4,0,7736,458,8194,34.888,57.5,correct,Burgas,

@@ -127,8 +127,17 @@ def load_tasks(path_str):
     return DEFAULT_INSTRUCTION, tasks
 
 
-def run_task(task, instruction, model, search_tool, with_human=True, max_turns=5):
-    mode = "multi_agent_hitl" if with_human else "multi_agent_auto"
+def run_task(
+    task,
+    instruction,
+    assistant_model,
+    user_model,
+    search_tool,
+    with_human=True,
+    max_turns=5,
+    mode_name=None,
+):
+    mode = mode_name or ("multi_agent_hitl" if with_human else "multi_agent_auto")
     task_prompt = (
         f"{instruction}\n\n"
         "Work together as Web Researcher and Skeptic Fact-Checker to verify the answer. "
@@ -144,9 +153,9 @@ def run_task(task, instruction, model, search_tool, with_human=True, max_turns=5
         task_prompt=task_prompt,
         with_task_specify=False,
         with_critic_in_the_loop=with_human,
-        model=model,
-        assistant_agent_kwargs={"model": model, "tools": [search_tool]},
-        user_agent_kwargs={"model": model, "tools": [search_tool]},
+        model=assistant_model,
+        assistant_agent_kwargs={"model": assistant_model, "tools": [search_tool]},
+        user_agent_kwargs={"model": user_model, "tools": [search_tool]},
     )
 
     human = None
@@ -236,6 +245,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tasks-file", default=None)
     parser.add_argument("--task-ids", nargs="+", default=None)
+    parser.add_argument("--assistant-model", default="gemini-3.5-flash-lite")
+    parser.add_argument("--user-model", default=None, help="Optional separate model for Skeptic Fact-Checker")
+    parser.add_argument("--mode-name", default=None, help="Optional mode label for CSV output")
     parser.add_argument("--no-human", action="store_true")
     parser.add_argument("--max-turns", type=int, default=5)
     parser.add_argument("--output", default="hitl_results.csv")
@@ -244,11 +256,19 @@ def main():
     if not os.getenv("GEMINI_API_KEY"):
         raise RuntimeError("Set GEMINI_API_KEY in your environment or .env file.")
 
-    model = ModelFactory.create(
+    assistant_model = ModelFactory.create(
         model_platform=ModelPlatformType.GEMINI,
-        model_type="gemini-3.5-flash-lite",
+        model_type=args.assistant_model,
         model_config_dict={},
     )
+    if args.user_model and args.user_model != args.assistant_model:
+        user_model = ModelFactory.create(
+            model_platform=ModelPlatformType.GEMINI,
+            model_type=args.user_model,
+            model_config_dict={},
+        )
+    else:
+        user_model = assistant_model
     search_tool = SearchToolkit().search_duckduckgo
 
     instruction, tasks = load_tasks(args.tasks_file)
@@ -260,10 +280,12 @@ def main():
         row = run_task(
             task,
             instruction,
-            model,
+            assistant_model,
+            user_model,
             search_tool,
             with_human=not args.no_human,
             max_turns=args.max_turns,
+            mode_name=args.mode_name,
         )
         save_row(out_path, row)
 
