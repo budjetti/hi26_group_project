@@ -1,0 +1,3 @@
+task_id,mode,question,response,turns,llm_calls,human_interventions,prompt_tokens,completion_tokens,total_tokens,agent_latency_s,total_latency_s
+E01,hitl_3_5_3_1_rescue,How old was the winner of the 2026 Booker Prize when the prize was announced?,FINAL ANSWER: 81,3,6,0,9876,551,10427,29.154,167.566
+E09,hitl_3_5_3_1_rescue,Which city will host the Eurovision Song Contest in 2027?,"Solution: Today is December 2026, so the May 2026 Eurovision Song Contest already happened and the verified Wikipedia entry confirms Arena Burgas in Burgas, Bulgaria will host Eurovision 2027. FINAL ANSWER: Burgas",3,4,2,11407,655,12062,53.425,197.938
