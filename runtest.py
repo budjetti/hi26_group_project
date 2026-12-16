@@ -1,8 +1,11 @@
 # USAGE EXAMPLES
 # python runtest.py
-# python runtest.py --task-ids T03 T05
+# python runtest.py --task-ids T03 H07 E10
 # python runtest.py --teams-file .\teams.json
 # python runtest.py --skip-evaluation
+# python runtest.py --easy-only
+# python runtest.py --hard-only
+# python runtest.py --extra-hard-only
 
 import argparse
 import csv
